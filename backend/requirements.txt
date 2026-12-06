@@ -1,5 +1,5 @@
 fastapi==0.165.2
-uvicorn[standard]==0.32.1
+uvicorn[standard]==0.55.0
 pydantic==2.10.4
 pydantic-settings==2.7.1
 sqlmodel==0.0.22
