@@ -12,7 +12,7 @@ test.describe("EvalForge demo flow", () => {
     await expect(
       page.getByRole("heading", { name: /CI\/CD for/i }),
     ).toBeVisible();
-    await expect(page.getByText(/mock \(deterministic\)|live/i)).toBeVisible();
+    await expect(page.getByText(/mock \(deterministic\)|live/i).first()).toBeVisible();
   });
 
   test("compare: baseline fails, engineered grounded with citations", async ({
@@ -28,7 +28,7 @@ test.describe("EvalForge demo flow", () => {
     await expect(engineered).toBeVisible();
 
     // engineered output is typed
-    await expect(engineered.getByText(/typed/i)).toBeVisible();
+    await expect(engineered.getByText(/typed/i).first()).toBeVisible();
     // engineered output has at least one citation chip with a source_id path
     await expect(
       engineered.locator("p.font-mono.text-\\[11px\\].text-forge-ice").first(),

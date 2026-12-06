@@ -29,7 +29,7 @@ from app.db import init_db  # noqa: E402
 from app.rag.index import build_index  # noqa: E402
 
 # Eagerly initialise the DB schema + rebuild the KB index in /tmp on cold start.
-# On Vercel the function startup event also fires, but doing this at import
+# On Vercel the app's lifespan startup may also run, but doing this at import
 # time guarantees the state is ready before the first request hits FastAPI.
 init_db()
 build_index()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -8,7 +11,16 @@ from .db import init_db
 from .rag.index import build_index, sources_summary
 from .routers import compare, deploy_gate, evals, guardrails, traces
 
-app = FastAPI(title="EvalForge API", version="0.1.0")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    init_db()
+    # Ensure KB index exists. Cheap on a 25-chunk KB.
+    build_index()
+    yield
+
+
+app = FastAPI(title="EvalForge API", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -22,13 +34,6 @@ app.include_router(evals.router)
 app.include_router(traces.router)
 app.include_router(guardrails.router)
 app.include_router(deploy_gate.router)
-
-
-@app.on_event("startup")
-def _startup() -> None:
-    init_db()
-    # Ensure KB index exists. Cheap on a 25-chunk KB.
-    build_index()
 
 
 @app.get("/api/health")
